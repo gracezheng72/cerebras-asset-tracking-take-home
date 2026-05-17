@@ -1,5 +1,38 @@
 # Asset Tracking Challenge Submission
-## My README
+
+## Live demo
+
+### Frontend app
+
+Open this URL to review the deployed application:
+
+- https://cerebras-asset-tracking-frontend.vercel.app
+
+Useful pages:
+
+- Manager dashboard: https://cerebras-asset-tracking-frontend.vercel.app/manager
+- Reconciliation report: https://cerebras-asset-tracking-frontend.vercel.app/manager/reconcile
+- Technician receive flow: https://cerebras-asset-tracking-frontend.vercel.app/tech/receive
+- Technician store flow: https://cerebras-asset-tracking-frontend.vercel.app/tech/store
+- Technician deploy flow: https://cerebras-asset-tracking-frontend.vercel.app/tech/deploy
+- Technician transfer flow: https://cerebras-asset-tracking-frontend.vercel.app/tech/transfer
+- Test barcode page: https://cerebras-asset-tracking-frontend.vercel.app/dev/barcodes
+
+### Backend API
+
+The backend API is deployed separately on Render:
+
+- API health check: https://cerebras-asset-tracking-api.onrender.com/health
+- API root: https://cerebras-asset-tracking-api.onrender.com
+- API base URL used by the frontend: https://cerebras-asset-tracking-api.onrender.com/v1
+
+Note: `/v1` is an API base path, not a standalone browser page. Opening `/v1` directly may return `Route not found`; the frontend uses it as the prefix for API requests.
+
+The frontend is deployed on Vercel and points to the Render-hosted Fastify API.
+
+Note: the API is on Render's free tier, so the first request may take several seconds to wake up after inactivity. After the API wakes up, the app responds normally.
+
+## Overview
 
 This is my submission for the Asset Tracking take-home challenge.
 
@@ -53,6 +86,18 @@ API_TOKEN=local-dev-token-1234567890
 ```
 
 `API_TOKEN` stays server-side. Browser requests go through `/api/upstream/*`, which attaches the bearer token.
+
+## Deployment environment
+
+The deployed frontend uses:
+
+- `API_BASE_URL=https://cerebras-asset-tracking-api.onrender.com/v1`
+- `API_TOKEN=local-dev-token-1234567890`
+- `NEXT_PUBLIC_APP_URL=https://cerebras-asset-tracking-frontend.vercel.app`
+
+`API_TOKEN` is only used server-side by the Next.js API proxy.
+
+The frontend is deployed on Vercel and points to a Render-hosted Fastify API. The API uses Render's free tier, so the first request after inactivity may take several seconds to wake up.
 
 ## Useful test values
 
